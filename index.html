@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subalakshmi | CODSOFT Task 1</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #172554, #6d28d9);
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            color: #222;
+            padding: 25px;
+            border-radius: 15px;
+        }
+        input {
+            padding: 12px;
+            width: 65%;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+        }
+        button {
+            padding: 12px;
+            background: #6d28d9;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        li {
+            text-align: left;
+            padding: 10px;
+            margin: 8px 0;
+            background: #eee;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <h1>CODSOFT INTERNSHIP</h1>
+    <h2>Task No: 1</h2>
+    <p>To-Do List Application</p>
+    <p>Developed by: Subalakshmi</p>
+
+    <div class="container">
+        <h2>My To-Do List</h2>
+        <input id="taskInput" placeholder="Enter your task">
+        <button onclick="addTask()">Add Task</button>
+        <ul id="taskList"></ul>
+    </div>
+
+    <script>
+        function addTask() {
+            let input = document.getElementById("taskInput");
+            let task = input.value.trim();
+
+            if (task === "") {
+                alert("Please enter a task!");
+                return;
+            }
+
+            let li = document.createElement("li");
+            li.textContent = task + " ";
+
+            let done = document.createElement("button");
+            done.textContent = "Completed";
+            done.onclick = function() {
+                li.style.textDecoration = "line-through";
+            };
+
+            let del = document.createElement("button");
+            del.textContent = "Delete";
+            del.onclick = function() {
+                li.remove();
+            };
+
+            li.appendChild(done);
+            li.appendChild(del);
+            document.getElementById("taskList").appendChild(li);
+            input.value = "";
+        }
+    </script>
+</body>
+</html>
